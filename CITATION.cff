@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Information and current jumps at sector crossings in flux-threaded XXZ spin rings: a shot-cost study"
+type: software
+authors:
+  - family-names: "Degala"
+    given-names: "Chenchupradeep"
+version: "0.1.0"
+date-released: "2026-12-05"
+license: MIT
+repository-code: "https://github.com/pradeepdegalaroyal/xxz-ring-sector-switching-information-jumps"

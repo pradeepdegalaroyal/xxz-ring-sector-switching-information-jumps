@@ -1,0 +1,33 @@
+{
+  "title": "Sector-jump measurement study",
+  "direction": "TB",
+  "layers": [
+    {"name": "Inputs", "nodes": [{"id": "cfg", "label": "Study configuration", "kind": "parallelogram"}]},
+    {"name": "State models", "nodes": [
+      {"id": "ed", "label": "Exact diagonalisation", "kind": "rectangle"},
+      {"id": "vqe", "label": "Variational circuits", "kind": "hexagon"},
+      {"id": "jas", "label": "Classical Slater-Jastrow state", "kind": "rectangle"}
+    ]},
+    {"name": "Device model", "nodes": [{"id": "noise", "label": "Gate and readout noise", "kind": "rounded"}]},
+    {"name": "Analysis", "nodes": [
+      {"id": "est", "label": "Shot sampling and corrections", "kind": "rounded"},
+      {"id": "score", "label": "Jump error scoring", "kind": "rounded"}
+    ]},
+    {"name": "Outputs", "nodes": [
+      {"id": "res", "label": "Result tables", "kind": "cylinder"},
+      {"id": "fig", "label": "Figures", "kind": "document"}
+    ]}
+  ],
+  "edges": [
+    {"from": "cfg", "to": "ed"},
+    {"from": "cfg", "to": "vqe"},
+    {"from": "ed", "to": "jas", "label": "free-fermion state"},
+    {"from": "vqe", "to": "noise", "label": "circuits"},
+    {"from": "noise", "to": "est", "label": "distributions"},
+    {"from": "est", "to": "score", "label": "estimates"},
+    {"from": "ed", "to": "score", "label": "reference"},
+    {"from": "jas", "to": "score", "label": "baseline"},
+    {"from": "score", "to": "res", "label": "metrics"},
+    {"from": "res", "to": "fig"}
+  ]
+}

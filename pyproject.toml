@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sectorjump"
+version = "0.1.0"
+description = "Sector-switching information and current jumps in flux-threaded XXZ spin rings"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Degala Chenchupradeep" }]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest", "qiskit", "qiskit-aer"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
